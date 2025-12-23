@@ -2,6 +2,7 @@ import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import { twMerge } from "tailwind-merge";
 import Input from "../Components/common/input.tsx";
+import Button from "../Components/common/Button.tsx";
 
 type SignUpFormValues = {
   userId: string;
@@ -110,16 +111,7 @@ function SignUp() {
               {errors.root.message}
             </div>
           )}
-          <button className={twMerge(
-            ["h-10", "px-4", "py-2"],
-            ["flex", "justify-center","items-center"],
-            ["rounded-md"],
-            ["bg-primary-main","text-primary-contrastText","hover:bg-primary-dark"],
-            ["transition"],
-            ["w-full"]
-          )}>
-          create account
-          </button>
+          <Button fullWidth={true} >create Account</Button>
         </form>
       </div>
     </div>
