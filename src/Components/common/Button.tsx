@@ -1,14 +1,15 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>{
   fullWidth?: boolean;
   variant?:"primary" | "secondary" | "outlined" | "success" | "error" | "warning" | "info";
+  children?: ReactNode;
 }
 
-function Button({className,fullWidth, variant = "primary", ...props}:ButtonProps) {
+function Button({className,fullWidth, variant = "primary", children, ...props}:ButtonProps) {
   return <>
-    <button className={twMerge(
+    <button {...props} className={twMerge(
       ["h-10", "px-4", "py-2"],
       fullWidth && ["w-full"],
       ["flex", "justify-center", "items-center"],
@@ -47,7 +48,7 @@ function Button({className,fullWidth, variant = "primary", ...props}:ButtonProps
       variant === "outlined" && ["border", "border-divider"],
       className,
     )}>
-      create account
+      {children}
     </button>
   </>;
 }
