@@ -3,12 +3,18 @@ import { FiPlus } from "react-icons/fi";
 import { twMerge } from "tailwind-merge";
 import Button from "../Components/common/Button.tsx";
 import { type FormEvent, useState } from "react";
+import { useTodoStore } from "../stores/useTodoStore.ts";
 
 function TodoPage() {
   const [input, setInput] = useState("");
+  const { todos, addTodo, toggleTodo, removeTodo } = useTodoStore();
+
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    //trim 문자열 양족끝 공백제거
+    if (input.trim() === "") return;
+    addTodo(input.trim());
     setInput("");
   };
 
