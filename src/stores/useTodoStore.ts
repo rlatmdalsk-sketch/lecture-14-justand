@@ -5,13 +5,14 @@ interface TodoType {
   id: string;
   text: string;
   completed: boolean;
+  userId: string;
 }
 
 interface TodoStore {
   todos: TodoType[];
   /*toDo 추가 기능*/
   //실행하는 쪽에서 text string을 받아서 todos객체에 저장
-  addTodo: (text: string) => void;
+  addTodo: (text: string, userId: string) => void;
 
   /*todo 컴플리트 시키는 기능*/
   //실행하는쪽에서 id string을 받아서 todo의 내용을 업데이트
@@ -26,7 +27,7 @@ export const useTodoStore = create<TodoStore>()(
   persist(
     (set) => ({
       todos: [],
-      addTodo: (text) =>
+      addTodo: (text , userId) =>
         set((state) => ({
           todos: [
             ...state.todos,
@@ -34,6 +35,7 @@ export const useTodoStore = create<TodoStore>()(
               id: crypto.randomUUID(),
               text: text,
               completed: false,
+              userId: userId,
             },
           ],
         })),
