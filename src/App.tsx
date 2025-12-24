@@ -17,7 +17,7 @@ function App() {
         )}
       >
         <NavBar />
-        <main className={twMerge(["flex-1", "mx-auto", "px-4"])}>
+        <main className={twMerge(["flex-1", "mx-auto", "px-4","w-[60%]"])}>
           <Routes>
             <Route
               path={"/"}

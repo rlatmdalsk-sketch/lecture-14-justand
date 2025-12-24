@@ -43,12 +43,10 @@ export const useTodoStore = create<TodoStore>()(
             item.id === id ? { ...item, completed: !item.completed } : item,
           ),
         })),
-      removeTodo: () => set(state => ({
-        //filter() 메소드
-        //array에서만 사용가능, filter(조건함수) 형식으로 작성
-        //조건함수에 해당되지 앟는 것들만 return됨
-        todos: state.todos.filter(todo => todo.id !== id)
-      }))
+      removeTodo: (id: string) =>
+        set((state) => ({
+          todos: state.todos.filter((todo) => todo.id !== id),
+        })),
     }),
     { name: "todo-storage" },
   ),
