@@ -6,6 +6,7 @@ import { type TodoType, useTodoStore } from "../stores/useTodoStore.ts";
 import { useAuthStore } from "../stores/useAuthStore.ts";
 import { useModalStore } from "../stores/useModalStore.ts";
 import EditTodoForm from "../Components/todos/EditTodoForm.tsx";
+import Tooltip from "../Components/common/Tooltip.tsx";
 
 function TodoPage() {
   const [input, setInput] = useState("");
@@ -13,7 +14,7 @@ function TodoPage() {
   const { user } = useAuthStore();
   const { openModal } = useModalStore();
 
-  const myTodos = todos.filter((item) => item.userId === user?.userId)
+  const myTodos = todos.filter((item) => item.userId === user?.userId);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -27,10 +28,7 @@ function TodoPage() {
   const handleEditClick = (todo: TodoType) => {
     openModal(
       "할 일 수정",
-      <EditTodoForm
-        initialValue={todo.text}
-        id={todo.id}
-      />
+      <EditTodoForm initialValue={todo.text} id={todo.id} />,
     );
   };
   return (
@@ -58,7 +56,10 @@ function TodoPage() {
             ["focus:border-primary-main", "focus:border-2", "outline-none"],
           )}
         />
-        <Button variant={"primary"} className={twMerge("p-3", "py-6.5","cursor-pointer")}>
+        <Button
+          variant={"primary"}
+          className={twMerge("p-3", "py-6.5", "cursor-pointer")}
+        >
           <FiPlus size={20} />{" "}
           <span className={twMerge("hidden", "sm:inline")}>Add</span>
         </Button>
@@ -71,65 +72,86 @@ function TodoPage() {
             할 일이 없습니다. 새로 추가해보세요
           </p>
         )}
-        {myTodos && myTodos.map((item, index) => (
-          <div
-            key={index}
-            className={twMerge(
-              ["p-4", "bg-background-paper"],
-              "flex",
-              "justify-between",
-              "items-center",
-              ["border", "border-divider", "shadow-sm", "rounded-lg"],
-              item.completed && "opacity-60",
-            )}
-          >
-            <div className={twMerge("flex", "items-center", "gap-3","overflow-hidden")}>
-              <button onClick={() => toggleTodo(item.id)}
+        {myTodos &&
+          myTodos.map((item, index) => (
+            <div
+              key={index}
+              className={twMerge(
+                ["p-4", "bg-background-paper"],
+                "flex",
+                "justify-between",
+                "items-center",
+                ["border", "border-divider", "shadow-sm", "rounded-lg"],
+                item.completed && "opacity-60",
+              )}
+            >
+              <div
                 className={twMerge(
-                  ["w-6", "h-6"],
-                  ["flex", "justify-center", "items-center"],
-                  ["border-2", "rounded-full"],
-                  ["cursor-pointer"],
-                  item.completed
-                    ? [
-                        "bg-success-main",
-                        "border-success-dark",
-                        "text-success-contrastText",
-                      ]
-                    : ["border-divider", "hover:border-primary-main"],
+                  "flex",
+                  "items-center",
+                  "gap-3",
+                  "overflow-hidden",
                 )}
               >
-                {item.completed && <FiCheck size={14} />}
-              </button>
-              <span className={twMerge(
-                "text-lg", "truncate","flex-1",
-                item.completed && ["line-through"]
-              )}>{item.text}</span>
+                <button
+                  onClick={() => toggleTodo(item.id)}
+                  className={twMerge(
+                    ["w-6", "h-6"],
+                    ["flex", "justify-center", "items-center"],
+                    ["border-2", "rounded-full"],
+                    ["cursor-pointer"],
+                    item.completed
+                      ? [
+                          "bg-success-main",
+                          "border-success-dark",
+                          "text-success-contrastText",
+                        ]
+                      : ["border-divider", "hover:border-primary-main"],
+                  )}
+                >
+                  {item.completed && <FiCheck size={14} />}
+                </button>
+                <span
+                  className={twMerge(
+                    "text-lg",
+                    "truncate",
+                    "flex-1",
+                    item.completed && ["line-through"],
+                  )}
+                >
+                  {item.text}
+                </span>
+              </div>
+              <div className={twMerge("flex", "items-center", "gap-3")}>
+                <Tooltip content={"수정하기"}>
+                <button
+                  onClick={() => handleEditClick(item)}
+                  className={twMerge(
+                    "text-text-disabled",
+                    "hover:text-primary-main",
+                    "transition-colors",
+                    "duration-500",
+                  )}
+                >
+                  <FiEdit2 size={18} />
+                </button>
+                </Tooltip>
+                <Tooltip content={"삭제하기"} position={"bottom"}>
+                  <button
+                    onClick={() => removeTodo(item.id)}
+                    className={twMerge(
+                      "text-text-disabled",
+                      "hover:text-error-main",
+                      "transition-colors duration-200",
+                      "cursor-pointer",
+                    )}
+                  >
+                    <FiTrash2 size={18} />
+                  </button>
+                </Tooltip>
+              </div>
             </div>
-            <div className={twMerge(
-              "flex","items-center","gap-3"
-            )}>
-              <button
-                onClick={() => handleEditClick(item)}
-                className={twMerge(
-                "text-text-disabled", "hover:text-primary-main","transition-colors", "duration-500"
-              )}>
-                <FiEdit2 size={18} />
-              </button>
-              <button
-                onClick={() => removeTodo(item.id)}
-                className={twMerge(
-                  "text-text-disabled",
-                  "hover:text-error-main",
-                  "transition-colors duration-200",
-                  "cursor-pointer"
-                )}
-              >
-                <FiTrash2 size={18} />
-              </button>
-            </div>
-          </div>
-        ))}
+          ))}
       </div>
     </>
   );
