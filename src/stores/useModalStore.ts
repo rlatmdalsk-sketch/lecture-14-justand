@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-interface ModalStore {
+export interface ModalStore {
   isOpen: boolean;
   title: string;
   content: ReactNode;

@@ -1,14 +1,17 @@
-import { FiCheck, FiPlus, FiTrash2 } from "react-icons/fi";
+import { FiCheck, FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
 import { twMerge } from "tailwind-merge";
 import Button from "../Components/common/Button.tsx";
 import { type FormEvent, useState } from "react";
-import { useTodoStore } from "../stores/useTodoStore.ts";
+import { type TodoType, useTodoStore } from "../stores/useTodoStore.ts";
 import { useAuthStore } from "../stores/useAuthStore.ts";
+import { useModalStore } from "../stores/useModalStore.ts";
+import EditTodoForm from "../Components/todos/EditTodoForm.tsx";
 
 function TodoPage() {
   const [input, setInput] = useState("");
   const { todos, addTodo, toggleTodo, removeTodo } = useTodoStore();
   const { user } = useAuthStore();
+  const { openModal } = useModalStore();
 
   const myTodos = todos.filter((item) => item.userId === user?.userId)
 
@@ -21,6 +24,15 @@ function TodoPage() {
     setInput("");
   };
 
+  const handleEditClick = (todo: TodoType) => {
+    openModal(
+      "할 일 수정",
+      <EditTodoForm
+        initialValue={todo.text}
+        id={todo.id}
+      />
+    );
+  };
   return (
     <>
       <div className={twMerge(["max-w-2xl", "mx-auto", "mt-10", "p-4"])}>
@@ -59,7 +71,7 @@ function TodoPage() {
             할 일이 없습니다. 새로 추가해보세요
           </p>
         )}
-        {myTodos.map((item, index) => (
+        {myTodos && myTodos.map((item, index) => (
           <div
             key={index}
             className={twMerge(
@@ -94,17 +106,28 @@ function TodoPage() {
                 item.completed && ["line-through"]
               )}>{item.text}</span>
             </div>
-            <button
-              onClick={() => removeTodo(item.id)}
-              className={twMerge(
-                "text-text-disabled",
-                "hover:text-error-main",
-                "transition-colors duration-200",
-                "cursor-pointer"
-              )}
-            >
-              <FiTrash2 size={18} />
-            </button>
+            <div className={twMerge(
+              "flex","items-center","gap-3"
+            )}>
+              <button
+                onClick={() => handleEditClick(item)}
+                className={twMerge(
+                "text-text-disabled", "hover:text-primary-main","transition-colors", "duration-500"
+              )}>
+                <FiEdit2 size={18} />
+              </button>
+              <button
+                onClick={() => removeTodo(item.id)}
+                className={twMerge(
+                  "text-text-disabled",
+                  "hover:text-error-main",
+                  "transition-colors duration-200",
+                  "cursor-pointer"
+                )}
+              >
+                <FiTrash2 size={18} />
+              </button>
+            </div>
           </div>
         ))}
       </div>
