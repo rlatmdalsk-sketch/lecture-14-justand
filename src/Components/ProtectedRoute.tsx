@@ -8,7 +8,7 @@ type Props = {
 
 function ProtectedRoute({children}: Props) {
   const {isAuthenticated} = useAuthStore();
-  if( !isAuthenticated ) return <Navigate to={"/sign-i"} />
+  if( !isAuthenticated ) return <Navigate to={"/sign-in"} />
   return <>{children}</>;
 }
 

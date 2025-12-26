@@ -5,10 +5,12 @@ import TodoPage from "./pages/TodoPage.tsx";
 import SignIn from "./pages/SignIn.tsx";
 import SignUp from "./pages/SignUp.tsx";
 import ProtectedRoute from "./Components/ProtectedRoute.tsx";
+import GlobalModal from "./Components/common/GlobalModal.tsx";
 
 function App() {
   return (
     <BrowserRouter>
+      <GlobalModal />
       <div
         className={twMerge(
           ["min-h-dvh"],
