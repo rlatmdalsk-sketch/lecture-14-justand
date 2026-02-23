@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { twMerge } from "tailwind-merge";
 import Input from "../Components/common/input.tsx";
 import Button from "../Components/common/Button.tsx";
+import { useModalStore } from "../stores/useModalStore.ts";
 
 type SignUpFormValues = {
   userId: string;
@@ -21,6 +22,7 @@ function SignUp() {
     setError,
   } = useForm<SignUpFormValues>();
 
+  const { openModal, closeModal } = useModalStore();
 
   const onSubmit = (data: SignUpFormValues) => {
     //1.기존 유저정보를 가져옴
@@ -43,11 +45,27 @@ function SignUp() {
     }
 
     //3.데이터저장
-    const newUsers = [...existingUsers, data];
+    const newUsers = [...existingUsers, data];1
     localStorage.setItem("mock_users", JSON.stringify(newUsers));
 
-    alert("회원가입이 완료되었습니다! 로그인페이지로 이동합니다.")
-    navigate("/sign-in");
+    openModal(
+      "회원가입 성공",
+      <div className="flex flex-col gap-4 items-center">
+        <p className="text-center py-2">
+          회원가입이 완료되었습니다!<br />
+          확인을 누르면 로그인 페이지로 이동합니다.
+        </p>
+        <Button
+          fullWidth
+          onClick={() => {
+            closeModal(); // 모달 닫기
+            navigate("/sign-in"); // 로그인 페이지로 이동
+          }}
+        >
+          확인
+        </Button>
+      </div>
+    );
   }
 
   return (
